@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: g-internet-free
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/plans
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_PHONE
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+    disk:
+      name: ginternet-data
+      mountPath: /app/data
+      sizeGB: 1
