@@ -1,10 +1,97 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>G-Internet Free</title><meta name="description" content="G-Internet Free — connexion stable et rapide, couverture étendue."><link rel="stylesheet" href="/style.css"></head><body>
-<header><div class="brand"><span class="logo">G</span><div><b>G-Internet Free</b><small>Connexion stable et rapide</small></div></div><nav><a href="#passes">Pass</a><a href="#avantages">Avantages</a><a href="#contact">Contact</a><button id="accountBtn" class="outline">Connexion</button></nav></header>
-<main>
-<section class="hero"><div><span class="pill">🎄 PROMO DÉCEMBRE</span><h1>Internet simple,<br><em>rapide & illimité.</em></h1><p>Couverture étendue. Restez connecté partout, tout le temps.</p><div class="actions"><a class="btn" href="#passes">Voir les pass</a><a class="btn ghost" target="_blank" href="https://wa.me/237696158180?text=Bonjour%20G-Internet%20Free%2C%20je%20veux%20un%20pass. ">WhatsApp</a></div></div><div class="hero-card"><div class="snow">✦ ❄ ✦</div><strong>Pass Test</strong><span>2 Go • 2 heures</span><b>GRATUIT</b><small>Essayez avant de choisir</small></div></section>
-<section id="passes"><div class="section-title"><span>Nos offres</span><h2>Choisis ton pass</h2></div><div id="plans" class="grid"></div></section>
-<section id="avantages" class="features"><div><span>⚡</span><h3>Connexion stable</h3><p>Profitez d'une connexion conçue pour rester connecté sans interruption.</p></div><div><span>📶</span><h3>Couverture étendue</h3><p>Restez connecté partout, tout le temps.</p></div><div><span>🎁</span><h3>Prix accessibles</h3><p>Des offres adaptées à vos besoins et à votre budget.</p></div></section>
-<section id="contact" class="contact"><div><span class="pill">CONTACT</span><h2>Besoin d'aide ?</h2><p>WhatsApp + appel : <b>696 158 180</b></p></div><a class="btn" target="_blank" href="https://wa.me/237696158180?text=Bonjour%20G-Internet%20Free">Contacter maintenant</a></section>
-</main><footer>© 2026 G-Internet Free — Tous droits réservés.</footer>
-<div id="modal" class="modal hidden"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
-<script src="/app.js"></script></body></html>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Espace revendeur</title>
+<style>
+:root{--bg:#eef6f4;--card:#fff;--tx:#12302a;--mu:#5d7a73;--bd:#d5e5e0;--ac:#0f7b6c;--okb:#d9f2ec;--er:#c0392b;--erb:#fbe3df;--wr:#b45309;--wrb:#fdebd0;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1512;--card:#12201c;--tx:#e6f2ef;--mu:#8fb0a8;--bd:#223a33;--ac:#1fae96;--okb:#123a32;--er:#f08a7e;--erb:#3a1d19;--wr:#f0b45a;--wrb:#3a2b12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1512;--card:#12201c;--tx:#e6f2ef;--mu:#8fb0a8;--bd:#223a33;--ac:#1fae96;--okb:#123a32;--er:#f08a7e;--erb:#3a1d19;--wr:#f0b45a;--wrb:#3a2b12;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding-top:env(safe-area-inset-top,0px)}
+.hd,main,.login{max-width:640px;margin:0 auto;padding:12px 16px}
+.hd{display:flex;justify-content:space-between;align-items:center}.hd small{display:block;color:var(--mu);font-size:12px}.hd b{font-size:19px}
+.pill{background:var(--okb);color:var(--ac);border-radius:20px;padding:3px 12px;font-size:12px;font-weight:600}
+main{padding-bottom:150px}h2{margin:6px 0 12px;font-size:21px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.lbl{display:flex;justify-content:space-between;color:var(--mu);font-size:13px;margin:14px 0 8px}.lbl a{color:var(--ac)}
+.it,.li{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.it.sel{border:2px solid var(--ac)}.it small,.li small,.kv small{display:block;color:var(--mu);font-size:12px}
+.r{text-align:right}.badge{display:inline-block;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:600;margin-top:2px}
+.ok{background:var(--okb);color:var(--ac)}.er{background:var(--erb);color:var(--er)}.wr{background:var(--wrb);color:var(--wr)}
+input,select{width:100%;padding:11px;margin:0 0 8px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:600;cursor:pointer}
+button:disabled{opacity:.45}button.b2{background:var(--card);color:var(--tx);border:1px solid var(--bd)}button.s{background:transparent;color:var(--ac);border:1px solid var(--bd);padding:6px 10px;font-size:13px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.two button.on{background:var(--okb);color:var(--ac);border:2px solid var(--ac)}.two button{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px}.chip{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:20px;padding:6px 14px;white-space:nowrap}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.st{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}.st b{display:block;font-size:22px}.st span{color:var(--mu);font-size:13px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.bar button{flex:1;background:none;color:var(--mu);border-radius:0;padding:12px 2px;font-size:12px}.bar button.on{color:var(--ac)}
+.pay{position:fixed;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom,0px));padding:10px 16px;background:var(--bg);z-index:4}.pay button{width:100%;max-width:608px;display:block;margin:0 auto}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9;display:flex;align-items:flex-end;justify-content:center}
+.sh{background:var(--card);width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
+.shh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.shh b{font-size:18px}.x{background:none;color:var(--mu);padding:4px 8px;font-size:18px}
+.code{background:var(--bg);border-radius:10px;padding:12px;margin:12px 0;font-family:ui-monospace,monospace;word-break:break-all}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.kv .w{grid-column:1/3}
+.note{background:var(--card);border:1px solid var(--ac);border-radius:12px;padding:12px;margin-bottom:12px}.mu{color:var(--mu)}.err{color:var(--er)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(110px + env(safe-area-inset-bottom,0px));background:#111;color:#fff;border-radius:20px;padding:8px 16px;display:none;z-index:20}
+.login{max-width:380px;padding-top:12vh}.w{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-weight:500}
+</style></head><body><div id="app"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),v=id=>$('#'+id).value.trim();
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('fr-FR')+' F';
+const adm=()=>me&&me.role==='admin';
+const TT={home:'Accueil',sell:'Vendre un forfait',orders:'Mes ventes',resellers:'Revendeurs',prices:'Prix de vente',account:'Mon compte'};
+const TB={home:'Accueil',sell:'Vendre',orders:'Ventes',resellers:'Revendeurs',prices:'Prix',account:'Compte'};
+const NAV=()=>adm()?['home','sell','orders','resellers','prices','account']:['home','sell','orders','account'];
+const SM={succeeded:['Code livré','ok'],pending:['En cours','wr'],creating:['En cours','wr'],failed:['Échouée','er'],error:['Échouée','er'],expired:['Échouée','er'],refunded:['Remboursée','er']};
+let tok=null,theme='auto';try{tok=localStorage.getItem('tok');theme=localStorage.getItem('theme')||'auto'}catch(e){}
+let me=null,view='home',note='',D={},PER=7,FL='all',Q='',SELP='',OP='mtn',PH='',OPEN='';
+const applyTheme=()=>{if(theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',theme)};
+const setTheme=t=>{theme=t;try{localStorage.setItem('theme',t)}catch(e){}applyTheme();R()};
+async function api(m,p,b){const r=await fetch('/api'+p,{method:m,headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Erreur '+r.status);return j}
+const run=async f=>{try{await f()}catch(e){note=`<span class="err">${esc(e.message)}</span>`;R()}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',1800)};
+const fd=t=>{const d=new Date(t*1e3),n=new Date(),h=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),k=Math.round((a-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return(k===0?'aujourd’hui':k===1?'hier':d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'}))+', '+h};
+const who=o=>adm()&&o.rid!=='admin'?esc(o.rname||'?'):'Moi';
+const sub=p=>{const g=p.gb?(p.gb>=1e9?(p.gb/1e9).toLocaleString('fr-FR',{maximumFractionDigits:1})+' Go':Math.round(p.gb/1e6)+' Mo'):'';const u=({hours:'h',hour:'h',days:p.dv>1?'jours':'jour',day:p.dv>1?'jours':'jour',months:'mois',month:'mois'})[p.du]||p.du||'';return[g,p.dv?p.dv+' '+u:''].filter(Boolean).join(' · ')};
+const login=()=>run(async()=>{const r=await api('POST','/login',{login:v('l'),password:$('#p').value});tok=r.token;try{localStorage.setItem('tok',tok)}catch(e){}me=await api('GET','/me');note='';go('home')});
+function out(){tok=null;try{localStorage.removeItem('tok')}catch(e){}me=null;note='';R()}
+const chpw=()=>run(async()=>{await api('POST','/password',{password:$('#np').value});note='<span style="color:var(--ac)">Mot de passe modifié.</span>';R()});
+const addR=()=>run(async()=>{const r=await api('POST','/users',{name:v('n'),phone:v('t')});note=`<b>Compte créé : ${esc(r.user.name)}</b><br>Identifiant : <b>${r.login}</b><br>Mot de passe : <b>${r.password}</b><br><span class="mu">Transmettez-lui ces accès : le mot de passe ne sera plus affiché.</span>`;go('resellers')});
+const tog=id=>run(async()=>{await api('POST','/users/'+id+'/toggle');note='';go('resellers')});
+const reset=(id,n)=>run(async()=>{const r=await api('POST','/users/'+id+'/reset');note=`Nouveau mot de passe de <b>${esc(n)}</b> : <b>${r.password}</b>`;go('resellers')});
+const setPrice=(id,x)=>run(async()=>{await api('PUT','/prices',{plan_id:id,price:x});go('prices')});
+const sell=()=>run(async()=>{const o=await api('POST','/orders',{plan_id:SELP,phone:PH,operator:OP});SELP='';PH='';OPEN=o.ref;note='';go('orders')});
+const otp=ref=>run(async()=>{await api('POST','/orders/'+ref+'/otp',{otp:v('otp')});go('orders')});
+const refresh=ref=>run(async()=>{await api('GET','/orders/'+ref);go('orders')});
+const cp=ref=>{const o=D.o.find(o=>o.ref===ref);if(!o||!o.code)return;const f=()=>{const a=document.createElement('textarea');a.value=o.code;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()};(navigator.clipboard?navigator.clipboard.writeText(o.code).catch(f):Promise.resolve(f()));toast('Code copié')};
+const wa=ref=>{const o=D.o.find(o=>o.ref===ref);if(o&&o.code)window.open('https://wa.me/237'+o.phone+'?text='+encodeURIComponent('Votre code '+o.plan+' : '+o.code),'_blank')};
+async function go(x){view=x;if(x!=='orders')OPEN='';await run(async()=>{D={};
+if(x==='home'||x==='orders')D.o=await api('GET','/orders');
+if(x==='home'&&adm())D.s=await api('GET','/stats');
+if(x==='sell'||x==='prices')D.p=await api('GET','/plans');
+if(x==='resellers')D.r=await api('GET','/users');
+R()})}
+const row=o=>{const s=SM[o.status]||[o.status,'wr'];return `<div class="li" onclick="OPEN='${o.ref}';${view==='orders'?'R()':"go('orders')"}"><div><b>${esc(o.plan)}</b><small>${who(o)} · ${fd(o.t)}</small></div><div class="r"><b>${fmt(o.price)}</b><br><span class="badge ${s[1]}">${s[0]}</span></div></div>`};
+const flt=o=>{const f=FL==='all'||(FL==='ok'&&o.status==='succeeded')||(FL==='wr'&&['pending','creating'].includes(o.status))||(FL==='er'&&['failed','error','expired','refunded'].includes(o.status));const q=Q.toLowerCase();return f&&(!q||[o.code,o.phone,o.plan,o.rname,o.seller].some(x=>String(x||'').toLowerCase().includes(q)))};
+const listH=()=>D.o.filter(flt).map(row).join('')||'<p class="mu">Aucune vente.</p>';
+const srch=x=>{Q=x;$('#ls').innerHTML=listH()};
+function sheet(){const o=(D.o||[]).find(o=>o.ref===OPEN);if(!o)return'';const s=SM[o.status]||[o.status,'wr'];return `<div class="ov" onclick="OPEN='';R()"><div class="sh" onclick="event.stopPropagation()"><div class="shh"><b>${esc(o.plan)}</b><button class="x" onclick="OPEN='';R()">✕</button></div><span class="badge ${s[1]}">${s[0]}</span> <small class="mu">${fd(o.t)}</small>${o.code?`<div class="code">${esc(o.code)}</div><div class="two"><button class="b2" onclick="cp('${o.ref}')">Copier</button><button onclick="wa('${o.ref}')">WhatsApp</button></div>`:''}${o.otp?`<p>${esc(o.otp)}</p><input id="otp" inputmode="numeric" placeholder="Code OTP du client"><button onclick="otp('${o.ref}')">Valider le code</button>`:o.status==='pending'?`<p class="mu">En attente de paiement.</p><button class="b2" onclick="refresh('${o.ref}')">Actualiser</button>`:''}${o.err?`<p class="err">${esc(o.err)}</p>`:''}<div class="kv"><div><small>Prix client</small><b>${fmt(o.price)}</b></div><div><small>Vendu par</small><b>${who(o)}</b></div><div class="w"><small>Numéro</small><b>${esc(o.phone)}</b></div></div></div></div>`}
+const since=()=>{const n=new Date();return PER===1?new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime()/1e3:Date.now()/1e3-PER*86400};
+const V={
+home(){const ok=D.o.filter(o=>o.status==='succeeded'&&o.t>=since()),sum=(a,k)=>a.reduce((t,o)=>t+(o[k]||0),0);
+let by='';if(adm()){const m={};ok.forEach(o=>{const k=o.rid==='admin'?'Mes ventes directes':(o.rname||'?');(m[k]=m[k]||{c:0,p:0,g:0});m[k].c++;m[k].p+=o.price;m[k].g+=o.mine||0});const E=Object.entries(m);by=`<div class="card w"><b>Ventes par revendeur</b><table><tr><th>Revendeur</th><th>Ventes</th><th>Montant</th><th>Mon gain</th></tr>${E.map(([n,x])=>`<tr><td>${esc(n)}</td><td>${x.c}</td><td>${fmt(x.p)}</td><td>${fmt(x.g)}</td></tr>`).join('')||'<tr><td colspan="4" class="mu">Aucune vente sur la période.</td></tr>'}</table></div>`}
+return `<h2>Bonjour, ${esc(me.name)}</h2><div class="chips">${[[1,'Aujourd’hui'],[7,'7 jours'],[30,'30 jours']].map(([k,t])=>`<button class="chip${PER===k?' on':''}" onclick="PER=${k};R()">${t}</button>`).join('')}</div><div class="g"><div class="st"><b>${ok.length}</b><span>forfaits vendus</span></div><div class="st"><b>${fmt(sum(ok,'price'))}</b><span>montant vendu</span></div>${adm()?`<div class="st"><b>${fmt(sum(ok,'mine'))}</b><span>mon gain</span></div>${D.s&&D.s.balance!=null?`<div class="st"><b>${fmt(D.s.balance)}</b><span>gains NovaPaid</span></div>`:''}`:''}</div>${by}<div class="lbl"><b>Dernières ventes</b><a onclick="go('orders')">Tout voir</a></div>${D.o.slice(0,5).map(row).join('')||'<p class="mu">Aucune vente pour l’instant.</p>'}`},
+sell(){const p=D.p.find(p=>p.id===SELP);return `<div class="lbl"><span>1. Choisissez le forfait</span><a onclick="go('sell')">Actualiser</a></div>${D.p.map(p=>`<div class="it${SELP===p.id?' sel':''}" onclick="SELP='${p.id}';R()"><div><b>${esc(p.name)}</b><small>${sub(p)}</small></div><b>${p.price?fmt(p.price):'Gratuit'}</b></div>`).join('')}<div class="lbl"><span>2. Payer avec</span></div><div class="two"><button class="${OP==='mtn'?'on':''}" onclick="OP='mtn';R()">MTN MoMo</button><button class="${OP==='orange'?'on':''}" onclick="OP='orange';R()">Orange Money</button></div><input id="ph" inputmode="numeric" placeholder="Numéro du client (6XXXXXXXX)" value="${esc(PH)}" oninput="PH=this.value"><div class="pay"><button onclick="sell()" ${p?'':'disabled'}>${p?'Envoyer la demande · '+(p.price?fmt(p.price):'Gratuit'):'Choisissez un forfait'}</button></div>`},
+orders(){return `<input id="q" placeholder="Code, numéro, forfait, revendeur…" value="${esc(Q)}" oninput="srch(this.value)"><div class="chips">${[['all','Toutes'],['ok','Réussies'],['wr','En cours'],['er','Échouées']].map(([k,t])=>`<button class="chip${FL===k?' on':''}" onclick="FL='${k}';R()">${t}</button>`).join('')}</div><div id="ls">${listH()}</div>${sheet()}`},
+resellers(){return `<div class="card"><b>Créer un compte revendeur</b><input id="n" placeholder="Nom complet" style="margin-top:8px"><input id="t" placeholder="Téléphone"><button onclick="addR()">Créer le compte</button></div><div class="card w">${D.r.length?`<table><tr><th>Nom</th><th>Identifiant</th><th></th></tr>${D.r.map(u=>`<tr><td>${esc(u.name)}<br><small class="${u.active?'':'err'}">${u.active?'Actif':'Suspendu'}</small></td><td>${u.login}</td><td><button class="s" onclick="reset('${u.id}','${esc(u.name).replace(/'/g,'')}')">Mot de passe</button> <button class="s" onclick="tog('${u.id}')">${u.active?'Suspendre':'Activer'}</button></td></tr>`).join('')}</table>`:'<p class="mu">Aucun revendeur pour l’instant. Créez le premier ci-dessus.</p>'}</div>`},
+prices(){return `<p class="mu">Ce prix est celui que paie le client chez tous vos revendeurs. Il doit rester entre le prix NovaPaid et le maximum.</p>${D.p.map(p=>`<div class="card"><b>${esc(p.name)}</b><small class="mu"> ${sub(p)}</small><br><small class="mu">NovaPaid ${fmt(p.base)} · max ${fmt(p.max)}</small><input type="number" value="${p.price}" min="${p.base}" max="${p.max}" onchange="setPrice('${p.id}',this.value)" style="margin-top:8px"></div>`).join('')}`},
+account(){return `<div class="card"><b>${esc(me.name)}</b><br><span class="mu">${adm()?'Administrateur':'Revendeur'} · identifiant ${esc(me.login)}</span></div><div class="lbl"><span>Apparence</span></div><div class="two" style="grid-template-columns:repeat(3,1fr)">${[['auto','Auto'],['light','Clair'],['dark','Sombre']].map(([k,t])=>`<button class="${theme===k?'on':''}" onclick="setTheme('${k}')">${t}</button>`).join('')}</div><div class="card" style="margin-top:12px"><b>Changer mon mot de passe</b><input id="np" type="password" placeholder="Nouveau mot de passe (6 caractères minimum)" style="margin-top:8px"><button onclick="chpw()">Enregistrer</button></div><button class="b2" onclick="out()" style="width:100%">Se déconnecter</button>`}};
+function R(){const a=$('#app');if(!me){a.innerHTML=`<div class="login"><h2>Espace revendeur</h2><div class="card"><input id="l" placeholder="Identifiant" autocomplete="username"><input id="p" type="password" placeholder="Mot de passe" autocomplete="current-password"><button onclick="login()" style="width:100%">Se connecter</button><p>${note}</p></div></div>`;return}
+const w=!me.keyOk?'<div class="note err">Clé NovaPaid non configurée sur le serveur.</div>':!me.live?'<div class="note">Mode test : aucun paiement réel, les codes sont fictifs.</div>':'';
+a.innerHTML=`<header class="hd"><div><small>Espace revendeur</small><b>${view==='orders'&&adm()?'Toutes les ventes':TT[view]}</b></div><span class="pill">${adm()?'Admin':'Revendeur'}</span></header><main>${w}${note?`<div class="note">${note}</div>`:''}${Object.keys(D).length?V[view]():view==='account'?V.account():''}</main><nav class="bar">${NAV().map(k=>`<button class="${k===view?'on':''}" onclick="note='';go('${k}')">${TB[k]}</button>`).join('')}</nav>`}
+applyTheme();
+if(tok)api('GET','/me').then(u=>{me=u;go('home')}).catch(()=>{tok=null;R()});else R();
+</script></body></html>
